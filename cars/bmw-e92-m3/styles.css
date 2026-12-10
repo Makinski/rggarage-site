@@ -826,20 +826,24 @@ h2 {
   }
 }
 
-/* Full-width hero, with the whole car composed to the right of the copy. */
+/* Blend the selected photograph into the dark hero behind the copy. */
 .hero-media {
   left: 28%;
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
 }
 .hero-media img {
-  object-fit: contain;
-  object-position: center;
-}
-.hero-shade {
-  background: linear-gradient(90deg, #090a0b 0%, rgba(9,10,11,.94) 18%, rgba(9,10,11,.25) 47%, transparent 72%),
-    linear-gradient(0deg, rgba(9,10,11,.85), transparent 28%);
+  object-fit: cover;
+  object-position: center 45%;
 }
 .hero-content {
   max-width: 650px;
+}
+.hero-copy {
+  max-width: 420px;
+}
+.hero-shade {
+  background: linear-gradient(90deg, #090a0b 0%, rgba(9,10,11,.94) 20%, rgba(9,10,11,.45) 42%, transparent 76%),
+    linear-gradient(0deg, #090a0b, transparent 30%);
 }
 @media (max-width: 760px) {
   .hero {
@@ -850,25 +854,16 @@ h2 {
     left: 0;
     bottom: auto;
     height: 360px;
+    mask-image: linear-gradient(180deg, #000 72%, transparent);
   }
   .hero-media img {
-    object-fit: contain;
-    object-position: center;
+    object-fit: cover;
+    object-position: 55% center;
   }
   .hero-shade {
-    background: linear-gradient(180deg, transparent 0%, transparent 23%, #090a0b 38%);
+    background: linear-gradient(180deg, transparent 25%, #090a0b 38%);
   }
   .hero-content {
     padding-bottom: 235px;
-  }
-}
-
-@media (min-width: 761px) {
-  .hero-copy {
-    max-width: 420px;
-  }
-  .hero-shade {
-    background: linear-gradient(90deg, #090a0b 0%, rgba(9,10,11,.94) 20%, rgba(9,10,11,.6) 40%, transparent 76%),
-      linear-gradient(0deg, rgba(9,10,11,.85), transparent 28%);
   }
 }
